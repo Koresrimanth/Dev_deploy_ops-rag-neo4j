@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:8000";
+const API_URL = "http://127.0.0.1:8080";
 
 export async function sendMessage(query) {
   const response = await fetch(`${API_URL}/chat`, {

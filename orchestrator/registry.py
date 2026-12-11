@@ -39,5 +39,23 @@ AGENT_REGISTRY = {
             "product relationships",
             "multi-hop graph traversal"
         ]
+    },
+
+    "mcp_agent": {
+
+        "url": (
+            os.getenv("MCP_AGENT_URL")
+            + "/mcp_agent"
+        ),
+
+        "capabilities": [
+            "product details",
+            "product price",
+            "product inventory",
+            "product availability",
+            "search products",
+            "database queries",
+            "structured product data retrieval"
+        ]
     }
 }
