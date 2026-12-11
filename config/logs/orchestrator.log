@@ -572,3 +572,134 @@ For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/St
 2026-09-25 20:18:03,668 | INFO | orchestrator.executor | [949a7291-5c33-464e-ae49-8839d303f7a6] Task result stored | task=task1 | status=success
 2026-09-25 20:18:03,668 | INFO | orchestrator.executor | [949a7291-5c33-464e-ae49-8839d303f7a6] Execution completed successfully
 2026-09-25 20:18:04,142 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-10 19:34:02,096 | INFO | root | Logging initialized. Log file: C:\Users\kores\OneDrive\Desktop\Project\config\logs\orchestrator.log
+2026-12-10 19:37:31,884 | INFO | orchestrator.orchestrator_api | [bablu] Request received | query=what can you do for me
+2026-12-10 19:37:31,933 | INFO | orchestrator.planner | [bablu] Planning started
+2026-12-10 19:37:33,496 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-10 19:37:33,553 | INFO | orchestrator.planner | [bablu] Plan generated | tasks=1
+2026-12-10 19:37:33,558 | INFO | orchestrator.executor | [bablu] Execution started | total_tasks=1
+2026-12-10 19:37:33,559 | INFO | orchestrator.executor | [bablu] Ready tasks: ['task1']
+2026-12-10 19:37:33,559 | INFO | orchestrator.executor | [bablu] Executing tasks in parallel | tasks=['task1']
+2026-12-10 19:37:33,560 | INFO | orchestrator.executor | [bablu] Task execution started | task=task1 | agent=rag_agent | dependencies=[]
+2026-12-10 19:37:33,561 | INFO | orchestrator.executor | [bablu] Building independent task input | task=task1
+2026-12-10 19:37:33,561 | INFO | orchestrator.executor | [bablu] Calling agent | task=task1 | agent=rag_agent
+2026-12-10 19:37:33,561 | INFO | orchestrator.executor | [bablu] Agent call started | task=task1 | agent=rag_agent
+2026-12-10 19:37:35,636 | ERROR | orchestrator.executor | [bablu] Agent connection failed | task=task1 | agent=rag_agent
+Traceback (most recent call last):
+  File "C:\Users\kores\OneDrive\Desktop\Project\venv\lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "C:\Users\kores\OneDrive\Desktop\Project\venv\lib\site-packages\httpx\_transports\default.py", line 394, in handle_async_request
+    resp = await self._pool.handle_async_request(req)
+  File "C:\Users\kores\OneDrive\Desktop\Project\venv\lib\site-packages\httpcore\_async\connection_pool.py", line 256, in handle_async_request
+    raise exc from None
+  File "C:\Users\kores\OneDrive\Desktop\Project\venv\lib\site-packages\httpcore\_async\connection_pool.py", line 236, in handle_async_request
+    response = await connection.handle_async_request(
+  File "C:\Users\kores\OneDrive\Desktop\Project\venv\lib\site-packages\httpcore\_async\connection.py", line 101, in handle_async_request
+    raise exc
+  File "C:\Users\kores\OneDrive\Desktop\Project\venv\lib\site-packages\httpcore\_async\connection.py", line 78, in handle_async_request
+    stream = await self._connect(request)
+  File "C:\Users\kores\OneDrive\Desktop\Project\venv\lib\site-packages\httpcore\_async\connection.py", line 124, in _connect
+    stream = await self._network_backend.connect_tcp(**kwargs)
+  File "C:\Users\kores\OneDrive\Desktop\Project\venv\lib\site-packages\httpcore\_backends\auto.py", line 31, in connect_tcp
+    return await self._backend.connect_tcp(
+  File "C:\Users\kores\OneDrive\Desktop\Project\venv\lib\site-packages\httpcore\_backends\anyio.py", line 113, in connect_tcp
+    with map_exceptions(exc_map):
+  File "C:\Users\kores\AppData\Local\Programs\Python\Python310\lib\contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\kores\OneDrive\Desktop\Project\venv\lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: All connection attempts failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\kores\OneDrive\Desktop\Project\orchestrator\executor.py", line 41, in call_agent
+    response = await client.post(
+  File "C:\Users\kores\OneDrive\Desktop\Project\venv\lib\site-packages\httpx\_client.py", line 1859, in post
+    return await self.request(
+  File "C:\Users\kores\OneDrive\Desktop\Project\venv\lib\site-packages\httpx\_client.py", line 1540, in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+  File "C:\Users\kores\OneDrive\Desktop\Project\venv\lib\site-packages\httpx\_client.py", line 1629, in send
+    response = await self._send_handling_auth(
+  File "C:\Users\kores\OneDrive\Desktop\Project\venv\lib\site-packages\httpx\_client.py", line 1657, in _send_handling_auth
+    response = await self._send_handling_redirects(
+  File "C:\Users\kores\OneDrive\Desktop\Project\venv\lib\site-packages\httpx\_client.py", line 1694, in _send_handling_redirects
+    response = await self._send_single_request(request)
+  File "C:\Users\kores\OneDrive\Desktop\Project\venv\lib\site-packages\httpx\_client.py", line 1730, in _send_single_request
+    response = await transport.handle_async_request(request)
+  File "C:\Users\kores\OneDrive\Desktop\Project\venv\lib\site-packages\httpx\_transports\default.py", line 393, in handle_async_request
+    with map_httpcore_exceptions():
+  File "C:\Users\kores\AppData\Local\Programs\Python\Python310\lib\contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\kores\OneDrive\Desktop\Project\venv\lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: All connection attempts failed
+2026-12-10 19:37:35,839 | INFO | orchestrator.executor | [bablu] Task completed | task=task1 | agent=rag_agent | latency=2.279s
+2026-12-10 19:37:35,840 | INFO | orchestrator.executor | [bablu] Task result stored | task=task1 | status=success
+2026-12-10 19:37:35,840 | INFO | orchestrator.executor | [bablu] Execution completed successfully
+2026-12-10 19:37:36,693 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-10 19:45:32,408 | INFO | root | Logging initialized. Log file: C:\Users\kores\OneDrive\Desktop\Project\config\logs\orchestrator.log
+2026-12-11 15:40:14,074 | INFO | root | Logging initialized. Log file: C:\Users\kores\OneDrive\Desktop\Project\config\logs\orchestrator.log
+2026-12-11 15:44:08,742 | INFO | root | Logging initialized. Log file: C:\Users\kores\OneDrive\Desktop\Project\config\logs\orchestrator.log
+2026-12-11 15:44:13,258 | INFO | root | Logging initialized. Log file: C:\Users\kores\OneDrive\Desktop\Project\config\logs\orchestrator.log
+2026-12-11 15:46:35,474 | INFO | orchestrator.orchestrator_api | [316eedd0-5b6e-4c51-8283-8204911ca53b] Request received | query=Find technical specifications
+2026-12-11 15:46:35,521 | INFO | orchestrator.planner | [316eedd0-5b6e-4c51-8283-8204911ca53b] Planning started
+2026-12-11 15:46:36,933 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 15:46:36,979 | INFO | orchestrator.planner | [316eedd0-5b6e-4c51-8283-8204911ca53b] Plan generated | tasks=1
+2026-12-11 15:46:36,980 | INFO | orchestrator.executor | [316eedd0-5b6e-4c51-8283-8204911ca53b] Execution started | total_tasks=1
+2026-12-11 15:46:36,981 | INFO | orchestrator.executor | [316eedd0-5b6e-4c51-8283-8204911ca53b] Ready tasks: ['task1']
+2026-12-11 15:46:36,981 | INFO | orchestrator.executor | [316eedd0-5b6e-4c51-8283-8204911ca53b] Executing tasks in parallel | tasks=['task1']
+2026-12-11 15:46:36,981 | INFO | orchestrator.executor | [316eedd0-5b6e-4c51-8283-8204911ca53b] Task execution started | task=task1 | agent=rag_agent | dependencies=[]
+2026-12-11 15:46:36,982 | INFO | orchestrator.executor | [316eedd0-5b6e-4c51-8283-8204911ca53b] Building independent task input | task=task1
+2026-12-11 15:46:36,982 | INFO | orchestrator.executor | [316eedd0-5b6e-4c51-8283-8204911ca53b] Calling agent | task=task1 | agent=rag_agent
+2026-12-11 15:46:36,984 | INFO | orchestrator.executor | [316eedd0-5b6e-4c51-8283-8204911ca53b] Agent call started | task=task1 | agent=rag_agent
+2026-12-11 15:46:38,703 | INFO | httpx | HTTP Request: POST http://127.0.0.1:8081/invoke_rag "HTTP/1.1 200 OK"
+2026-12-11 15:46:38,704 | INFO | orchestrator.executor | [316eedd0-5b6e-4c51-8283-8204911ca53b] Agent call completed | task=task1 | agent=rag_agent | status=200 | latency=1.721s
+2026-12-11 15:46:38,706 | INFO | orchestrator.executor | [316eedd0-5b6e-4c51-8283-8204911ca53b] Task completed | task=task1 | agent=rag_agent | latency=1.725s
+2026-12-11 15:46:38,714 | INFO | orchestrator.executor | [316eedd0-5b6e-4c51-8283-8204911ca53b] Task result stored | task=task1 | status=success
+2026-12-11 15:46:38,715 | INFO | orchestrator.executor | [316eedd0-5b6e-4c51-8283-8204911ca53b] Execution completed successfully
+2026-12-11 15:46:39,768 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 15:47:43,122 | INFO | orchestrator.orchestrator_api | [ec2996b9-3bb4-45c9-a9ce-105208e332e7] Request received | query=What is the price of MCU001?
+2026-12-11 15:47:43,127 | INFO | orchestrator.planner | [ec2996b9-3bb4-45c9-a9ce-105208e332e7] Planning started
+2026-12-11 15:47:44,342 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 15:47:44,347 | INFO | orchestrator.planner | [ec2996b9-3bb4-45c9-a9ce-105208e332e7] Plan generated | tasks=1
+2026-12-11 15:47:44,348 | INFO | orchestrator.executor | [ec2996b9-3bb4-45c9-a9ce-105208e332e7] Execution started | total_tasks=1
+2026-12-11 15:47:44,348 | INFO | orchestrator.executor | [ec2996b9-3bb4-45c9-a9ce-105208e332e7] Ready tasks: ['task1']
+2026-12-11 15:47:44,348 | INFO | orchestrator.executor | [ec2996b9-3bb4-45c9-a9ce-105208e332e7] Executing tasks in parallel | tasks=['task1']
+2026-12-11 15:47:44,350 | INFO | orchestrator.executor | [ec2996b9-3bb4-45c9-a9ce-105208e332e7] Task execution started | task=task1 | agent=mcp_agent | dependencies=[]
+2026-12-11 15:47:44,350 | INFO | orchestrator.executor | [ec2996b9-3bb4-45c9-a9ce-105208e332e7] Building independent task input | task=task1
+2026-12-11 15:47:44,350 | INFO | orchestrator.executor | [ec2996b9-3bb4-45c9-a9ce-105208e332e7] Calling agent | task=task1 | agent=mcp_agent
+2026-12-11 15:47:44,350 | INFO | orchestrator.executor | [ec2996b9-3bb4-45c9-a9ce-105208e332e7] Agent call started | task=task1 | agent=mcp_agent
+2026-12-11 15:47:44,394 | INFO | httpx | HTTP Request: POST http://127.0.0.1:8083/invoke_mcp "HTTP/1.1 404 Not Found"
+2026-12-11 15:47:44,397 | ERROR | orchestrator.executor | [ec2996b9-3bb4-45c9-a9ce-105208e332e7] Task failed | task=task1 | agent=mcp_agent | latency=0.047s | error=Client error '404 Not Found' for url 'http://127.0.0.1:8083/invoke_mcp'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+Traceback (most recent call last):
+  File "C:\Users\kores\OneDrive\Desktop\Project\orchestrator\executor.py", line 184, in run_task
+    output = await call_agent(
+  File "C:\Users\kores\OneDrive\Desktop\Project\orchestrator\executor.py", line 46, in call_agent
+    response.raise_for_status()
+  File "C:\Users\kores\OneDrive\Desktop\Project\venv\lib\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '404 Not Found' for url 'http://127.0.0.1:8083/invoke_mcp'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-12-11 15:47:44,453 | INFO | orchestrator.executor | [ec2996b9-3bb4-45c9-a9ce-105208e332e7] Task result stored | task=task1 | status=failed
+2026-12-11 15:47:44,453 | INFO | orchestrator.executor | [ec2996b9-3bb4-45c9-a9ce-105208e332e7] Execution completed successfully
+2026-12-11 15:47:45,140 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 15:50:12,724 | INFO | root | Logging initialized. Log file: C:\Users\kores\OneDrive\Desktop\Project\config\logs\orchestrator.log
+2026-12-11 15:50:28,640 | INFO | orchestrator.orchestrator_api | [a5da3469-bdf0-4281-9969-00f1c7d1f6bf] Request received | query=What is the price of MCU001?
+2026-12-11 15:50:28,663 | INFO | orchestrator.planner | [a5da3469-bdf0-4281-9969-00f1c7d1f6bf] Planning started
+2026-12-11 15:50:29,637 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 15:50:29,662 | INFO | orchestrator.planner | [a5da3469-bdf0-4281-9969-00f1c7d1f6bf] Plan generated | tasks=1
+2026-12-11 15:50:29,664 | INFO | orchestrator.executor | [a5da3469-bdf0-4281-9969-00f1c7d1f6bf] Execution started | total_tasks=1
+2026-12-11 15:50:29,664 | INFO | orchestrator.executor | [a5da3469-bdf0-4281-9969-00f1c7d1f6bf] Ready tasks: ['task1']
+2026-12-11 15:50:29,665 | INFO | orchestrator.executor | [a5da3469-bdf0-4281-9969-00f1c7d1f6bf] Executing tasks in parallel | tasks=['task1']
+2026-12-11 15:50:29,666 | INFO | orchestrator.executor | [a5da3469-bdf0-4281-9969-00f1c7d1f6bf] Task execution started | task=task1 | agent=mcp_agent | dependencies=[]
+2026-12-11 15:50:29,667 | INFO | orchestrator.executor | [a5da3469-bdf0-4281-9969-00f1c7d1f6bf] Building independent task input | task=task1
+2026-12-11 15:50:29,667 | INFO | orchestrator.executor | [a5da3469-bdf0-4281-9969-00f1c7d1f6bf] Calling agent | task=task1 | agent=mcp_agent
+2026-12-11 15:50:29,667 | INFO | orchestrator.executor | [a5da3469-bdf0-4281-9969-00f1c7d1f6bf] Agent call started | task=task1 | agent=mcp_agent
+2026-12-11 15:50:34,243 | INFO | httpx | HTTP Request: POST http://127.0.0.1:8083/mcp_agent "HTTP/1.1 200 OK"
+2026-12-11 15:50:34,244 | INFO | orchestrator.executor | [a5da3469-bdf0-4281-9969-00f1c7d1f6bf] Agent call completed | task=task1 | agent=mcp_agent | status=200 | latency=4.577s
+2026-12-11 15:50:34,245 | INFO | orchestrator.executor | [a5da3469-bdf0-4281-9969-00f1c7d1f6bf] Task completed | task=task1 | agent=mcp_agent | latency=4.579s
+2026-12-11 15:50:34,245 | INFO | orchestrator.executor | [a5da3469-bdf0-4281-9969-00f1c7d1f6bf] Task result stored | task=task1 | status=success
+2026-12-11 15:50:34,246 | INFO | orchestrator.executor | [a5da3469-bdf0-4281-9969-00f1c7d1f6bf] Execution completed successfully
+2026-12-11 15:50:35,040 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
